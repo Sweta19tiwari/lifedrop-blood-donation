@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}All Requests - Blood Donation Tracker{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Blood Requests</h2>
+            <p class="section-subtitle">Manage and track all blood requests</p>
+        </div>
+        
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                <h3 style="color: var(--primary-red); margin: 0;">
+                    <i class="fas fa-clipboard-list"></i> All Blood Requests
+                </h3>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="{{ url_for('view_requests', status='all') }}" 
+                       class="btn {% if status_filter == 'all' %}btn-primary{% else %}btn-secondary{% endif %}" 
+                       style="padding: 0.75rem 1.5rem;">
+                        All
+                    </a>
+                    <a href="{{ url_for('view_requests', status='pending') }}" 
+                       class="btn {% if status_filter == 'pending' %}btn-primary{% else %}btn-secondary{% endif %}" 
+                       style="padding: 0.75rem 1.5rem; {% if status_filter != 'pending' %}background: var(--warning);{% endif %}">
+                        Pending
+                    </a>
+                    <a href="{{ url_for('view_requests', status='fulfilled') }}" 
+                       class="btn {% if status_filter == 'fulfilled' %}btn-primary{% else %}btn-secondary{% endif %}" 
+                       style="padding: 0.75rem 1.5rem; {% if status_filter != 'fulfilled' %}background: var(--success);{% endif %}">
+                        Fulfilled
+                    </a>
+                </div>
+            </div>
+            
+            {% if requests %}
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Patient Name</th>
+                            <th>Blood Group</th>
+                            <th>Units</th>
+                            <th>Hospital</th>
+                            <th>City</th>
+                            <th>Contact Person</th>
+                            <th>Phone</th>
+                            <th>Urgency</th>
+                            <th>Request Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in requests %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td><strong>{{ req.patient_name }}</strong></td>
+                            <td>
+                                <span class="badge badge-danger" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-dark) 100%); color: white; font-size: 1rem; padding: 0.5rem 1rem;">
+                                    {{ req.blood_group }}
+                                </span>
+                            </td>
+                            <td>
+                                <strong style="color: var(--primary-red);">{{ req.units_required }}</strong> units
+                            </td>
+                            <td>
+                                <i class="fas fa-hospital" style="color: var(--info);"></i> 
+                                {{ req.hospital_name }}
+                            </td>
+                            <td>
+                                <i class="fas fa-map-marker-alt" style="color: var(--primary-red);"></i> 
+                                {{ req.city }}
+                            </td>
+                            <td>{{ req.contact_person }}</td>
+                            <td>
+                                <a href="tel:{{ req.phone }}" style="color: var(--primary-red);">
+                                    <i class="fas fa-phone"></i> {{ req.phone }}
+                                </a>
+                            </td>
+                            <td>
+                                {% if req.urgency == 'emergency' %}
+                                <span class="badge badge-danger">
+                                    <i class="fas fa-exclamation-triangle"></i> Emergency
+                                </span>
+                                {% elif req.urgency == 'urgent' %}
+                                <span class="badge badge-warning">
+                                    <i class="fas fa-clock"></i> Urgent
+                                </span>
+                                {% else %}
+                                <span class="badge badge-info">
+                                    <i class="fas fa-calendar"></i> Routine
+                                </span>
+                                {% endif %}
+                            </td>
+                            <td>{{ req.request_date[:10] }}</td>
+                            <td>
+                                {% if req.status == 'pending' %}
+                                <span class="badge badge-warning">
+                                    <i class="fas fa-hourglass-half"></i> Pending
+                                </span>
+                                {% elif req.status == 'fulfilled' %}
+                                <span class="badge badge-success">
+                                    <i class="fas fa-check-circle"></i> Fulfilled
+                                </span>
+                                {% elif req.status == 'cancelled' %}
+                                <span class="badge badge-danger">
+                                    <i class="fas fa-times-circle"></i> Cancelled
+                                </span>
+                                {% else %}
+                                <span class="badge badge-info">{{ req.status|title }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 0.5rem; flex-direction: column;">
+                                    {% if req.status == 'pending' %}
+                                    <button onclick="updateRequestStatus({{ req.id }}, 'fulfilled')" 
+                                            class="btn btn-primary" 
+                                            style="padding: 0.5rem 1rem; font-size: 0.85rem; background: var(--success);">
+                                        <i class="fas fa-check"></i> Mark Fulfilled
+                                    </button>
+                                    <button onclick="updateRequestStatus({{ req.id }}, 'cancelled')" 
+                                            class="btn btn-primary" 
+                                            style="padding: 0.5rem 1rem; font-size: 0.85rem; background: var(--danger);">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                    {% endif %}
+                                    <a href="{{ url_for('search_donors', blood_group=req.blood_group, city=req.city) }}" 
+                                       class="btn btn-primary" 
+                                       style="padding: 0.5rem 1rem; font-size: 0.85rem; text-align: center;">
+                                        <i class="fas fa-search"></i> Find Donors
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 3rem;">
+                <div style="font-size: 4rem; color: var(--medium-gray); margin-bottom: 1rem;">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3 style="color: var(--dark-gray); margin-bottom: 1rem;">No Requests Found</h3>
+                <p style="color: var(--dark-gray);">
+                    {% if status_filter != 'all' %}
+                    No {{ status_filter }} requests at the moment.
+                    {% else %}
+                    No blood requests have been submitted yet.
+                    {% endif %}
+                </p>
+                <div style="margin-top: 2rem;">
+                    <a href="{{ url_for('blood_request') }}" class="btn btn-primary" style="display: inline-flex; padding: 1rem 2rem;">
+                        <i class="fas fa-plus-circle"></i> Submit New Request
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Notes Section -->
+        {% if requests %}
+        <div class="card" style="margin-top: 2rem; background: linear-gradient(135deg, rgba(220, 20, 60, 0.05) 0%, rgba(255, 255, 255, 1) 100%);">
+            <h3 style="color: var(--primary-red); margin-bottom: 1rem;">
+                <i class="fas fa-info-circle"></i> Request Management Guide
+            </h3>
+            <ul style="color: var(--dark-gray); line-height: 2; margin-left: 1.5rem;">
+                <li><strong>Emergency requests</strong> should be prioritized and processed within 24 hours</li>
+                <li>Use the "Find Donors" button to quickly search for compatible donors</li>
+                <li>Contact donors directly via phone or email for urgent cases</li>
+                <li>Mark requests as "Fulfilled" once blood has been arranged</li>
+                <li>Keep requesters updated on the status of their request</li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

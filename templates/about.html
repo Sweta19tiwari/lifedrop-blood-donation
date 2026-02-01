@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+
+{% block title %}About Blood Donation - Blood Donation Tracker{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" style="padding: 3rem 2rem;">
+    <div class="hero-content">
+        <h1>About Blood Donation</h1>
+        <p>Learn everything you need to know about blood donation and how you can save lives</p>
+    </div>
+</section>
+
+<!-- Why Donate Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Blood Donation Matters</h2>
+            <p class="section-subtitle">Every donation can save up to three lives</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="card">
+                <div style="font-size: 3rem; color: var(--primary-red); text-align: center; margin-bottom: 1rem;">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3 style="text-align: center; color: var(--primary-red);">Critical Need</h3>
+                <p style="text-align: center; color: var(--dark-gray);">
+                    Every 2 seconds, someone in the world needs blood. Regular donations ensure that blood is always available when needed for emergencies, surgeries, and chronic illnesses.
+                </p>
+            </div>
+            
+            <div class="card">
+                <div style="font-size: 3rem; color: var(--accent-teal); text-align: center; margin-bottom: 1rem;">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <h3 style="text-align: center; color: var(--primary-red);">Community Impact</h3>
+                <p style="text-align: center; color: var(--dark-gray);">
+                    Blood cannot be manufactured – it can only come from generous donors. Your donation directly helps patients in your local community and beyond.
+                </p>
+            </div>
+            
+            <div class="card">
+                <div style="font-size: 3rem; color: var(--accent-gold); text-align: center; margin-bottom: 1rem;">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 style="text-align: center; color: var(--primary-red);">Safe & Simple</h3>
+                <p style="text-align: center; color: var(--dark-gray);">
+                    Blood donation is a safe, simple process that takes about an hour. All equipment is sterile and used only once, making the process completely safe.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Eligibility Criteria -->
+<section class="section" style="background: white;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Who Can Donate Blood?</h2>
+            <p class="section-subtitle">Check if you meet the basic eligibility criteria</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div class="card" style="border-left: 4px solid var(--success);">
+                <h4 style="color: var(--success); margin-bottom: 1rem;">
+                    <i class="fas fa-check-circle"></i> Basic Requirements
+                </h4>
+                <ul style="color: var(--dark-gray); line-height: 2;">
+                    <li>Age: 18-65 years</li>
+                    <li>Weight: Minimum 50 kg (110 lbs)</li>
+                    <li>Good general health</li>
+                    <li>Normal body temperature</li>
+                    <li>Blood pressure: 120/80 to 140/90</li>
+                    <li>Pulse: 50-100 per minute</li>
+                </ul>
+            </div>
+            
+            <div class="card" style="border-left: 4px solid var(--info);">
+                <h4 style="color: var(--info); margin-bottom: 1rem;">
+                    <i class="fas fa-clock"></i> Donation Intervals
+                </h4>
+                <ul style="color: var(--dark-gray); line-height: 2;">
+                    <li>Whole blood: Every 3 months</li>
+                    <li>Plasma: Every 2 weeks</li>
+                    <li>Platelets: Every 2 weeks</li>
+                    <li>Double red cells: Every 16 weeks</li>
+                </ul>
+            </div>
+            
+            <div class="card" style="border-left: 4px solid var(--warning);">
+                <h4 style="color: var(--warning); margin-bottom: 1rem;">
+                    <i class="fas fa-exclamation-triangle"></i> Temporary Deferrals
+                </h4>
+                <ul style="color: var(--dark-gray); line-height: 2;">
+                    <li>Recent tattoo or piercing (wait 3 months)</li>
+                    <li>Recent vaccination (varies by type)</li>
+                    <li>Pregnancy or recent childbirth</li>
+                    <li>Recent illness or infection</li>
+                    <li>Recent surgery</li>
+                </ul>
+            </div>
+            
+            <div class="card" style="border-left: 4px solid var(--danger);">
+                <h4 style="color: var(--danger); margin-bottom: 1rem;">
+                    <i class="fas fa-times-circle"></i> Permanent Deferrals
+                </h4>
+                <ul style="color: var(--dark-gray); line-height: 2;">
+                    <li>HIV/AIDS</li>
+                    <li>Hepatitis B or C</li>
+                    <li>Certain heart conditions</li>
+                    <li>Certain cancers</li>
+                    <li>Chronic kidney disease</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blood Types -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Understanding Blood Types</h2>
+            <p class="section-subtitle">Different blood types and their compatibility</p>
+        </div>
+        
+        <div class="card">
+            <h3 style="color: var(--primary-red); margin-bottom: 2rem; text-align: center;">Blood Type Compatibility Chart</h3>
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Blood Type</th>
+                            <th>Can Donate To</th>
+                            <th>Can Receive From</th>
+                            <th>Frequency</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong style="color: var(--primary-red); font-size: 1.2rem;">O-</strong></td>
+                            <td>All blood types (Universal Donor)</td>
+                            <td>O-</td>
+                            <td>~7% of population</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--primary-red); font-size: 1.2rem;">O+</strong></td>
+                            <td>O+, A+, B+, AB+</td>
+                            <td>O+, O-</td>
+                            <td>~37% of population</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--primary-red); font-size: 1.2rem;">A-</strong></td>
+                            <td>A-, A+, AB-, AB+</td>
+                            <td>A-, O-</td>
+                            <td>~6% of population</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--primary-red); font-size: 1.2rem;">A+</strong></td>
+                            <td>A+, AB+</td>
+                            <td>A+, A-, O+, O-</td>
+                            <td>~34% of population</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--primary-red); font-size: 1.2rem;">B-</strong></td>
+                            <td>B-, B+, AB-, AB+</td>
+                            <td>B-, O-</td>
+                            <td>~2% of population</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--primary-red); font-size: 1.2rem;">B+</strong></td>
+                            <td>B+, AB+</td>
+                            <td>B+, B-, O+, O-</td>
+                            <td>~9% of population</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--primary-red); font-size: 1.2rem;">AB-</strong></td>
+                            <td>AB-, AB+</td>
+                            <td>AB-, A-, B-, O-</td>
+                            <td>~1% of population</td>
+                        </tr>
+                        <tr>
+                            <td><strong style="color: var(--primary-red); font-size: 1.2rem;">AB+</strong></td>
+                            <td>AB+</td>
+                            <td>All blood types (Universal Receiver)</td>
+                            <td>~4% of population</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Donation Process -->
+<section class="section" style="background: white;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">The Donation Process</h2>
+            <p class="section-subtitle">What to expect when you donate blood</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div class="card">
+                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; margin-bottom: 1rem;">1</div>
+                <h4 style="color: var(--primary-red);">Registration</h4>
+                <p style="color: var(--dark-gray);">Register and provide identification. Fill out a confidential health history questionnaire.</p>
+            </div>
+            
+            <div class="card">
+                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; margin-bottom: 1rem;">2</div>
+                <h4 style="color: var(--primary-red);">Health Screening</h4>
+                <p style="color: var(--dark-gray);">A health professional will check your temperature, pulse, blood pressure, and hemoglobin levels.</p>
+            </div>
+            
+            <div class="card">
+                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; margin-bottom: 1rem;">3</div>
+                <h4 style="color: var(--primary-red);">Donation</h4>
+                <p style="color: var(--dark-gray);">The actual donation takes about 8-10 minutes. You'll donate approximately 450ml of blood.</p>
+            </div>
+            
+            <div class="card">
+                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; margin-bottom: 1rem;">4</div>
+                <h4 style="color: var(--primary-red);">Refreshments</h4>
+                <p style="color: var(--dark-gray);">Relax and enjoy refreshments for 10-15 minutes. Your body will replace the fluid volume within 24 hours.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tips for Donors -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Tips for a Successful Donation</h2>
+            <p class="section-subtitle">How to prepare before, during, and after donation</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="card" style="background: linear-gradient(135deg, rgba(52, 168, 83, 0.05) 0%, white 100%);">
+                <h3 style="color: var(--success); margin-bottom: 1.5rem;">
+                    <i class="fas fa-calendar-check"></i> Before Donation
+                </h3>
+                <ul style="color: var(--dark-gray); line-height: 2; margin-left: 1.5rem;">
+                    <li>Get a good night's sleep</li>
+                    <li>Eat a healthy meal</li>
+                    <li>Drink plenty of water</li>
+                    <li>Avoid fatty foods</li>
+                    <li>Bring your ID</li>
+                    <li>Wear comfortable clothing</li>
+                </ul>
+            </div>
+            
+            <div class="card" style="background: linear-gradient(135deg, rgba(66, 133, 244, 0.05) 0%, white 100%);">
+                <h3 style="color: var(--info); margin-bottom: 1.5rem;">
+                    <i class="fas fa-hand-holding-heart"></i> During Donation
+                </h3>
+                <ul style="color: var(--dark-gray); line-height: 2; margin-left: 1.5rem;">
+                    <li>Relax and stay comfortable</li>
+                    <li>Tell staff if you feel dizzy</li>
+                    <li>Squeeze and release your hand</li>
+                    <li>Breathe normally</li>
+                    <li>Stay hydrated</li>
+                    <li>Follow staff instructions</li>
+                </ul>
+            </div>
+            
+            <div class="card" style="background: linear-gradient(135deg, rgba(251, 188, 4, 0.05) 0%, white 100%);">
+                <h3 style="color: var(--warning); margin-bottom: 1.5rem;">
+                    <i class="fas fa-heart"></i> After Donation
+                </h3>
+                <ul style="color: var(--dark-gray); line-height: 2; margin-left: 1.5rem;">
+                    <li>Rest for 10-15 minutes</li>
+                    <li>Drink extra fluids</li>
+                    <li>Avoid strenuous activity for 24 hours</li>
+                    <li>Keep bandage on for several hours</li>
+                    <li>Eat well-balanced meals</li>
+                    <li>Schedule your next donation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section" style="background: linear-gradient(135deg, rgba(220, 20, 60, 0.95) 0%, rgba(160, 17, 31, 0.95) 100%); color: white;">
+    <div class="container" style="text-align: center;">
+        <h2 style="color: white; font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem;">Ready to Save Lives?</h2>
+        <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.95;">Join our community of life-savers today. Your donation can make all the difference.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('register_donor') }}" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Register as Donor
+            </a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

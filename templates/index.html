@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Blood Donation Tracker{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Save Lives Through Blood Donation</h1>
+        <p>Every drop counts. Join our community of life-savers and make a difference today. Your donation can give someone a second chance at life.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('register_donor') }}" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Become a Donor
+            </a>
+            <a href="{{ url_for('blood_request') }}" class="btn btn-secondary">
+                <i class="fas fa-hand-holding-medical"></i> Request Blood
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-number">{{ total_donors }}</div>
+            <div class="stat-label">Registered Donors</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <div class="stat-number">{{ active_requests }}</div>
+            <div class="stat-label">Active Requests</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-hand-holding-heart"></i>
+            </div>
+            <div class="stat-number">{{ total_donations }}</div>
+            <div class="stat-label">Successful Donations</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-number">100</div>
+            <div class="stat-label">Lives Saved</div>
+        </div>
+    </div>
+</section>
+
+<!-- Blood Groups Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Available Blood Groups</h2>
+            <p class="section-subtitle">Click on any blood group to find available donors in your area</p>
+        </div>
+        
+        <div class="blood-groups-grid">
+            {% for group in blood_groups %}
+            <div class="blood-group-card" data-blood-group="{{ group.blood_group }}">
+                <div class="blood-type">{{ group.blood_group }}</div>
+                <div class="blood-count">{{ group.count }}</div>
+                <div class="blood-label">Donors</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="section" style="background: white;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Simple steps to save lives or get the help you need</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="card">
+                <div class="stat-icon" style="color: #DC143C;">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3 style="text-align: center;">1. Register</h3>
+                <p style="text-align: center; color: var(--dark-gray);">Sign up as a blood donor by providing your details and blood group information. It's quick and easy.</p>
+            </div>
+            
+            <div class="card">
+                <div class="stat-icon" style="color: #20B2AA;">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3 style="text-align: center;">2. Search</h3>
+                <p style="text-align: center; color: var(--dark-gray);">Find compatible blood donors near you based on blood group and location filters.</p>
+            </div>
+            
+            <div class="card">
+                <div class="stat-icon" style="color: #FFD700;">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3 style="text-align: center;">3. Connect</h3>
+                <p style="text-align: center; color: var(--dark-gray);">Get in touch with donors or hospitals directly through our secure contact system.</p>
+            </div>
+            
+            <div class="card">
+                <div class="stat-icon" style="color: #34A853;">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 style="text-align: center;">4. Save Lives</h3>
+                <p style="text-align: center; color: var(--dark-gray);">Complete the donation and make a life-changing difference in someone's life.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Donate Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Blood Donation Matters</h2>
+            <p class="section-subtitle">Understanding the impact of your contribution</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <div class="card">
+                <h3><i class="fas fa-ambulance" style="color: var(--primary-red);"></i> Emergency Response</h3>
+                <p>Blood is crucial in emergencies, accidents, and surgeries. Your donation can be the difference between life and death.</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-hospital" style="color: var(--primary-red);"></i> Medical Treatments</h3>
+                <p>Patients with chronic illnesses like cancer, anemia, and blood disorders rely on regular blood transfusions.</p>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-baby" style="color: var(--primary-red);"></i> Maternal Care</h3>
+                <p>Many mothers need blood transfusions during and after childbirth to ensure safe deliveries.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="section" style="background: linear-gradient(135deg, rgba(220, 20, 60, 0.95) 0%, rgba(160, 17, 31, 0.95) 100%); color: white;">
+    <div class="container" style="text-align: center;">
+        <h2 style="color: white; font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem;">Ready to Make a Difference?</h2>
+        <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.95;">Join thousands of heroes who have already saved lives through blood donation.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('register_donor') }}" class="btn btn-primary">
+                <i class="fas fa-hand-holding-heart"></i> Start Saving Lives Today
+            </a>
+            <a href="{{ url_for('about') }}" class="btn btn-secondary">
+                <i class="fas fa-info-circle"></i> Learn More
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

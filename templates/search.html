@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Search Donors - Blood Donation Tracker{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Find Blood Donors</h2>
+            <p class="section-subtitle">Search for available blood donors by blood group and location</p>
+        </div>
+        
+        <!-- Search Form -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <form method="GET" action="{{ url_for('search_donors') }}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="blood_group" class="form-label">
+                            <i class="fas fa-tint"></i> Blood Group
+                        </label>
+                        <select id="blood_group" name="blood_group" class="form-select">
+                            <option value="">All Blood Groups</option>
+                            <option value="A+" {% if search_blood_group == 'A+' %}selected{% endif %}>A+</option>
+                            <option value="A-" {% if search_blood_group == 'A-' %}selected{% endif %}>A-</option>
+                            <option value="B+" {% if search_blood_group == 'B+' %}selected{% endif %}>B+</option>
+                            <option value="B-" {% if search_blood_group == 'B-' %}selected{% endif %}>B-</option>
+                            <option value="AB+" {% if search_blood_group == 'AB+' %}selected{% endif %}>AB+</option>
+                            <option value="AB-" {% if search_blood_group == 'AB-' %}selected{% endif %}>AB-</option>
+                            <option value="O+" {% if search_blood_group == 'O+' %}selected{% endif %}>O+</option>
+                            <option value="O-" {% if search_blood_group == 'O-' %}selected{% endif %}>O-</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city" class="form-label">
+                            <i class="fas fa-map-marker-alt"></i> City
+                        </label>
+                        <input type="text" id="city" name="city" class="form-input" placeholder="Enter city name" value="{{ search_city }}">
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; align-items: flex-end;">
+                        <button type="submit" class="btn-submit" style="margin-bottom: 0;">
+                            <i class="fas fa-search"></i> Search Donors
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Search Results -->
+        {% if donors %}
+        <div class="card">
+            <h3 style="margin-bottom: 1.5rem; color: var(--primary-red);">
+                <i class="fas fa-users"></i> Search Results ({{ donors|length }} donors found)
+            </h3>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Blood Group</th>
+                            <th>Age</th>
+                            <th>City</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Last Donation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for donor in donors %}
+                        <tr>
+                            <td>
+                                <strong>{{ donor.full_name }}</strong>
+                            </td>
+                            <td>
+                                <span class="badge badge-danger" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-dark) 100%); color: white; font-size: 1rem; padding: 0.5rem 1rem;">
+                                    {{ donor.blood_group }}
+                                </span>
+                            </td>
+                            <td>{{ donor.age }} years</td>
+                            <td>
+                                <i class="fas fa-map-marker-alt" style="color: var(--primary-red);"></i> 
+                                {{ donor.city }}, {{ donor.state }}
+                            </td>
+                            <td>
+                                <a href="tel:{{ donor.phone }}" style="color: var(--primary-red);">
+                                    <i class="fas fa-phone"></i> {{ donor.phone }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="mailto:{{ donor.email }}" style="color: var(--primary-red);">
+                                    <i class="fas fa-envelope"></i> {{ donor.email }}
+                                </a>
+                            </td>
+                            <td>
+                                {% if donor.available %}
+                                <span class="badge badge-success">
+                                    <i class="fas fa-check-circle"></i> Available
+                                </span>
+                                {% else %}
+                                <span class="badge badge-warning">
+                                    <i class="fas fa-clock"></i> Unavailable
+                                </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if donor.last_donation_date %}
+                                {{ donor.last_donation_date }}
+                                {% else %}
+                                <span style="color: var(--dark-gray);">First-time donor</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% elif search_blood_group or search_city %}
+        <div class="card" style="text-align: center; padding: 3rem;">
+            <div style="font-size: 4rem; color: var(--medium-gray); margin-bottom: 1rem;">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3 style="color: var(--dark-gray); margin-bottom: 1rem;">No Donors Found</h3>
+            <p style="color: var(--dark-gray);">We couldn't find any available donors matching your search criteria. Try adjusting your filters or search in a different location.</p>
+            <div style="margin-top: 2rem;">
+                <a href="{{ url_for('search_donors') }}" class="btn btn-primary" style="display: inline-flex; padding: 1rem 2rem;">
+                    <i class="fas fa-redo"></i> Clear Search
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <div class="card" style="text-align: center; padding: 3rem;">
+            <div style="font-size: 4rem; color: var(--primary-light); margin-bottom: 1rem;">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3 style="color: var(--almost-black); margin-bottom: 1rem;">Start Your Search</h3>
+            <p style="color: var(--dark-gray);">Select a blood group and/or enter a city name above to find available donors in your area.</p>
+        </div>
+        {% endif %}
+        
+        <!-- Quick Tips -->
+        <div class="card" style="margin-top: 2rem; background: linear-gradient(135deg, rgba(220, 20, 60, 0.05) 0%, rgba(255, 255, 255, 1) 100%);">
+            <h3 style="color: var(--primary-red); margin-bottom: 1.5rem;">
+                <i class="fas fa-lightbulb"></i> Search Tips
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div>
+                    <h4><i class="fas fa-check-circle" style="color: var(--success);"></i> Be Specific</h4>
+                    <p style="color: var(--dark-gray);">Use exact blood group and city for best results</p>
+                </div>
+                <div>
+                    <h4><i class="fas fa-phone-alt" style="color: var(--info);"></i> Contact Directly</h4>
+                    <p style="color: var(--dark-gray);">Call or email donors to verify availability</p>
+                </div>
+                <div>
+                    <h4><i class="fas fa-clock" style="color: var(--warning);"></i> Check Timing</h4>
+                    <p style="color: var(--dark-gray);">Verify last donation date for eligibility</p>
+                </div>
+                <div>
+                    <h4><i class="fas fa-heartbeat" style="color: var(--danger);"></i> Emergency?</h4>
+                    <p style="color: var(--dark-gray);">Call our 24/7 helpline: +1 (555) 123-4567</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

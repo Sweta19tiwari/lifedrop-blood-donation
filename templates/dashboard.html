@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Blood Donation Tracker{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Admin Dashboard</h2>
+            <p class="section-subtitle">Complete overview of blood donation system</p>
+        </div>
+        
+        <!-- Statistics Grid -->
+        <div class="stats-grid" style="margin-bottom: 3rem;">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-number">{{ stats.total_donors }}</div>
+                <div class="stat-label">Total Donors</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--success);">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="stat-number" style="color: var(--success);">{{ stats.available_donors }}</div>
+                <div class="stat-label">Available Donors</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--warning);">
+                    <i class="fas fa-hourglass-half"></i>
+                </div>
+                <div class="stat-number" style="color: var(--warning);">{{ stats.pending_requests }}</div>
+                <div class="stat-label">Pending Requests</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--success);">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-number" style="color: var(--success);">{{ stats.fulfilled_requests }}</div>
+                <div class="stat-label">Fulfilled Requests</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--info);">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <div class="stat-number" style="color: var(--info);">{{ stats.total_requests }}</div>
+                <div class="stat-label">Total Requests</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--accent-teal);">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <div class="stat-number" style="color: var(--accent-teal);">{{ stats.total_donations }}</div>
+                <div class="stat-label">Completed Donations</div>
+            </div>
+        </div>
+        
+        <!-- Blood Group Distribution -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 2rem; color: var(--primary-red);">
+                <i class="fas fa-chart-pie"></i> Blood Group Distribution
+            </h3>
+            <div class="blood-groups-grid">
+                {% for group in blood_distribution %}
+                <div class="blood-group-card">
+                    <div class="blood-type">{{ group.blood_group }}</div>
+                    <div class="blood-count">{{ group.available_count }}</div>
+                    <div class="blood-label">Available</div>
+                    <div style="font-size: 0.85rem; color: var(--medium-gray); margin-top: 0.5rem;">
+                        Total: {{ group.total_count }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Recent Requests and Donors -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <!-- Recent Requests -->
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary-red);">
+                    <i class="fas fa-list-alt"></i> Recent Blood Requests
+                </h3>
+                {% if recent_requests %}
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Blood Group</th>
+                                <th>Units</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for req in recent_requests %}
+                            <tr>
+                                <td><strong>{{ req.patient_name }}</strong></td>
+                                <td>
+                                    <span class="badge badge-danger" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-dark) 100%); color: white;">
+                                        {{ req.blood_group }}
+                                    </span>
+                                </td>
+                                <td>{{ req.units_required }}</td>
+                                <td>
+                                    {% if req.urgency == 'emergency' %}
+                                    <span class="badge badge-danger">Emergency</span>
+                                    {% elif req.urgency == 'urgent' %}
+                                    <span class="badge badge-warning">Urgent</span>
+                                    {% else %}
+                                    <span class="badge badge-info">Routine</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if req.status == 'pending' %}
+                                    <span class="badge badge-warning">Pending</span>
+                                    {% elif req.status == 'fulfilled' %}
+                                    <span class="badge badge-success">Fulfilled</span>
+                                    {% else %}
+                                    <span class="badge badge-info">{{ req.status|title }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 1rem; text-align: center;">
+                    <a href="{{ url_for('view_requests') }}" class="btn btn-primary" style="display: inline-flex; padding: 0.75rem 1.5rem;">
+                        View All Requests <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                    </a>
+                </div>
+                {% else %}
+                <p style="text-align: center; color: var(--dark-gray); padding: 2rem;">No recent requests</p>
+                {% endif %}
+            </div>
+            
+            <!-- Recent Donors -->
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary-red);">
+                    <i class="fas fa-user-plus"></i> Recent Donors
+                </h3>
+                {% if recent_donors %}
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Blood Group</th>
+                                <th>City</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for donor in recent_donors %}
+                            <tr>
+                                <td><strong>{{ donor.full_name }}</strong></td>
+                                <td>
+                                    <span class="badge badge-danger" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-dark) 100%); color: white;">
+                                        {{ donor.blood_group }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <i class="fas fa-map-marker-alt" style="color: var(--primary-red);"></i> 
+                                    {{ donor.city }}
+                                </td>
+                                <td>
+                                    {% if donor.available %}
+                                    <span class="badge badge-success">Available</span>
+                                    {% else %}
+                                    <span class="badge badge-warning">Unavailable</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 1rem; text-align: center;">
+                    <a href="{{ url_for('view_donors') }}" class="btn btn-primary" style="display: inline-flex; padding: 0.75rem 1.5rem;">
+                        View All Donors <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                    </a>
+                </div>
+                {% else %}
+                <p style="text-align: center; color: var(--dark-gray); padding: 2rem;">No recent donors</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card" style="margin-top: 2rem; background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+            <h3 style="color: var(--primary-red); margin-bottom: 1.5rem;">
+                <i class="fas fa-bolt"></i> Quick Actions
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <a href="{{ url_for('register_donor') }}" class="btn btn-primary" style="padding: 1.5rem; justify-content: center;">
+                    <i class="fas fa-user-plus"></i> Add Donor
+                </a>
+                <a href="{{ url_for('blood_request') }}" class="btn btn-primary" style="padding: 1.5rem; justify-content: center; background: var(--accent-teal);">
+                    <i class="fas fa-plus-circle"></i> New Request
+                </a>
+                <a href="{{ url_for('search_donors') }}" class="btn btn-primary" style="padding: 1.5rem; justify-content: center; background: var(--warning);">
+                    <i class="fas fa-search"></i> Find Donors
+                </a>
+                <a href="{{ url_for('view_requests') }}" class="btn btn-primary" style="padding: 1.5rem; justify-content: center; background: var(--info);">
+                    <i class="fas fa-list"></i> All Requests
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

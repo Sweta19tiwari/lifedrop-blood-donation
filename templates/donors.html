@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}All Donors - Blood Donation Tracker{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">All Registered Donors</h2>
+            <p class="section-subtitle">Complete list of blood donors in our database</p>
+        </div>
+        
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                <h3 style="color: var(--primary-red); margin: 0;">
+                    <i class="fas fa-users"></i> Total Donors: {{ donors|length }}
+                </h3>
+                <button onclick="exportToCSV('donorsTable', 'blood_donors.csv')" class="btn btn-primary" style="display: inline-flex; padding: 0.75rem 1.5rem;">
+                    <i class="fas fa-download"></i> Export to CSV
+                </button>
+            </div>
+            
+            {% if donors %}
+            <div class="table-container">
+                <table class="data-table" id="donorsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Blood Group</th>
+                            <th>Age</th>
+                            <th>Weight (kg)</th>
+                            <th>Location</th>
+                            <th>Contact</th>
+                            <th>Email</th>
+                            <th>Last Donation</th>
+                            <th>Registered On</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for donor in donors %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td><strong>{{ donor.full_name }}</strong></td>
+                            <td>
+                                <span class="badge badge-danger" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-dark) 100%); color: white; font-size: 1rem; padding: 0.5rem 1rem;">
+                                    {{ donor.blood_group }}
+                                </span>
+                            </td>
+                            <td>{{ donor.age }}</td>
+                            <td>{{ donor.weight }}</td>
+                            <td>
+                                <i class="fas fa-map-marker-alt" style="color: var(--primary-red);"></i> 
+                                {{ donor.city }}, {{ donor.state }}
+                            </td>
+                            <td>
+                                <a href="tel:{{ donor.phone }}" style="color: var(--primary-red);">
+                                    <i class="fas fa-phone"></i> {{ donor.phone }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="mailto:{{ donor.email }}" style="color: var(--primary-red); font-size: 0.9rem;">
+                                    {{ donor.email }}
+                                </a>
+                            </td>
+                            <td>
+                                {% if donor.last_donation_date %}
+                                {{ donor.last_donation_date }}
+                                {% else %}
+                                <span style="color: var(--dark-gray); font-style: italic;">First-time</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ donor.registration_date[:10] }}</td>
+                            <td>
+                                {% if donor.available %}
+                                <span class="badge badge-success">
+                                    <i class="fas fa-check-circle"></i> Available
+                                </span>
+                                {% else %}
+                                <span class="badge badge-warning">
+                                    <i class="fas fa-clock"></i> Unavailable
+                                </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <button onclick="updateDonorAvailability({{ donor.id }}, {{ 0 if donor.available else 1 }})" 
+                                        class="btn btn-primary" 
+                                        style="padding: 0.5rem 1rem; font-size: 0.85rem; background: {% if donor.available %}var(--warning){% else %}var(--success){% endif %};">
+                                    {% if donor.available %}
+                                    <i class="fas fa-times"></i> Mark Unavailable
+                                    {% else %}
+                                    <i class="fas fa-check"></i> Mark Available
+                                    {% endif %}
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 3rem;">
+                <div style="font-size: 4rem; color: var(--medium-gray); margin-bottom: 1rem;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 style="color: var(--dark-gray); margin-bottom: 1rem;">No Donors Yet</h3>
+                <p style="color: var(--dark-gray);">No donors have registered yet. Be the first one to join!</p>
+                <div style="margin-top: 2rem;">
+                    <a href="{{ url_for('register_donor') }}" class="btn btn-primary" style="display: inline-flex; padding: 1rem 2rem;">
+                        <i class="fas fa-user-plus"></i> Register as Donor
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

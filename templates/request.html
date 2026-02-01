@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Request Blood - Blood Donation Tracker{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="max-width: 900px;">
+        <div class="section-header">
+            <h2 class="section-title">Request Blood</h2>
+            <p class="section-subtitle">Submit your blood requirement and we'll connect you with suitable donors</p>
+        </div>
+        
+        <div class="card">
+            <form method="POST" action="{{ url_for('blood_request') }}" id="requestForm">
+                <h3 style="margin-bottom: 2rem; color: var(--primary-red);">
+                    <i class="fas fa-user-injured"></i> Patient Information
+                </h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patient_name" class="form-label">Patient Name *</label>
+                        <input type="text" id="patient_name" name="patient_name" class="form-input" required placeholder="Enter patient's full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="blood_group" class="form-label">Blood Group Required *</label>
+                        <select id="blood_group" name="blood_group" class="form-select" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="units_required" class="form-label">Units Required *</label>
+                        <input type="number" id="units_required" name="units_required" class="form-input" required min="1" max="10" placeholder="Number of units">
+                        <small style="color: var(--dark-gray); display: block; margin-top: 0.25rem;">1 unit = approximately 450ml</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="urgency" class="form-label">Urgency Level *</label>
+                        <select id="urgency" name="urgency" class="form-select" required>
+                            <option value="">Select urgency</option>
+                            <option value="emergency">Emergency (Within 24 hours)</option>
+                            <option value="urgent">Urgent (Within 2-3 days)</option>
+                            <option value="routine">Routine (Within a week)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <h3 style="margin: 2rem 0 1.5rem; color: var(--primary-red);">
+                    <i class="fas fa-hospital"></i> Hospital & Location Details
+                </h3>
+                
+                <div class="form-group">
+                    <label for="hospital_name" class="form-label">Hospital Name *</label>
+                    <input type="text" id="hospital_name" name="hospital_name" class="form-input" required placeholder="Name of the hospital">
+                </div>
+                
+                <div class="form-group">
+                    <label for="city" class="form-label">City *</label>
+                    <input type="text" id="city" name="city" class="form-input" required placeholder="City where blood is needed">
+                </div>
+                
+                <h3 style="margin: 2rem 0 1.5rem; color: var(--primary-red);">
+                    <i class="fas fa-address-book"></i> Contact Information
+                </h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact_person" class="form-label">Contact Person Name *</label>
+                        <input type="text" id="contact_person" name="contact_person" class="form-input" required placeholder="Name of person to contact">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" required placeholder="10-digit phone number">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address (Optional)</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="your.email@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes" class="form-label">Additional Notes (Optional)</label>
+                    <textarea id="notes" name="notes" class="form-textarea" placeholder="Any additional information or special requirements..."></textarea>
+                </div>
+                
+                <div style="background: rgba(234, 67, 53, 0.05); border-left: 4px solid var(--danger); padding: 1.5rem; border-radius: var(--radius-md); margin: 2rem 0;">
+                    <h4 style="color: var(--danger); margin-bottom: 1rem;">
+                        <i class="fas fa-exclamation-triangle"></i> Emergency Contact
+                    </h4>
+                    <p style="color: var(--dark-gray); line-height: 1.8;">
+                        For immediate emergency blood requirements, please call our 24/7 helpline: 
+                        <strong style="color: var(--primary-red); font-size: 1.1rem;">+1 (555) 123-4567</strong>
+                    </p>
+                </div>
+                
+                <div style="background: rgba(66, 133, 244, 0.05); border-left: 4px solid var(--info); padding: 1.5rem; border-radius: var(--radius-md); margin: 2rem 0;">
+                    <h4 style="color: var(--info); margin-bottom: 1rem;">
+                        <i class="fas fa-info-circle"></i> What Happens Next?
+                    </h4>
+                    <ul style="color: var(--dark-gray); line-height: 1.8; margin-left: 1.5rem;">
+                        <li>Your request will be submitted to our database</li>
+                        <li>We will search for compatible donors in your area</li>
+                        <li>Matched donors will be notified immediately</li>
+                        <li>You will receive donor contact information via phone/email</li>
+                        <li>Our team is available 24/7 for urgent requests</li>
+                    </ul>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" required style="width: auto; cursor: pointer;">
+                        <span>I confirm that this is a genuine blood requirement and all information provided is accurate *</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Submit Blood Request
+                </button>
+            </form>
+        </div>
+        
+        <!-- Quick Facts -->
+        <div class="card" style="margin-top: 2rem; background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+            <h3 style="color: var(--primary-red); margin-bottom: 1.5rem;">
+                <i class="fas fa-lightbulb"></i> Blood Compatibility Quick Guide
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div style="padding: 1rem; background: white; border-radius: var(--radius-md); border: 2px solid var(--light-gray);">
+                    <h4 style="color: var(--primary-red);">O-</h4>
+                    <p style="color: var(--dark-gray); font-size: 0.9rem;">Universal Donor<br>Can donate to all</p>
+                </div>
+                <div style="padding: 1rem; background: white; border-radius: var(--radius-md); border: 2px solid var(--light-gray);">
+                    <h4 style="color: var(--primary-red);">AB+</h4>
+                    <p style="color: var(--dark-gray); font-size: 0.9rem;">Universal Receiver<br>Can receive from all</p>
+                </div>
+                <div style="padding: 1rem; background: white; border-radius: var(--radius-md); border: 2px solid var(--light-gray);">
+                    <h4 style="color: var(--primary-red);">A+ / A-</h4>
+                    <p style="color: var(--dark-gray); font-size: 0.9rem;">Compatible with<br>A & O groups</p>
+                </div>
+                <div style="padding: 1rem; background: white; border-radius: var(--radius-md); border: 2px solid var(--light-gray);">
+                    <h4 style="color: var(--primary-red);">B+ / B-</h4>
+                    <p style="color: var(--dark-gray); font-size: 0.9rem;">Compatible with<br>B & O groups</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

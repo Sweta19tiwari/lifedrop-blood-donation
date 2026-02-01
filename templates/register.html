@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Register as Donor - Blood Donation Tracker{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="max-width: 900px;">
+        <div class="section-header">
+            <h2 class="section-title">Become a Life-Saver</h2>
+            <p class="section-subtitle">Register as a blood donor and help save lives in your community</p>
+        </div>
+        
+        <div class="card">
+            <form method="POST" action="{{ url_for('register_donor') }}" id="donorForm">
+                <h3 style="margin-bottom: 2rem; color: var(--primary-red);">
+                    <i class="fas fa-user-circle"></i> Personal Information
+                </h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full_name" class="form-label">Full Name *</label>
+                        <input type="text" id="full_name" name="full_name" class="form-input" required placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="blood_group" class="form-label">Blood Group *</label>
+                        <select id="blood_group" name="blood_group" class="form-select" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age" class="form-label">Age *</label>
+                        <input type="number" id="age" name="age" class="form-input" required min="18" max="65" placeholder="18-65 years">
+                        <small style="color: var(--dark-gray); display: block; margin-top: 0.25rem;">Donors must be between 18-65 years old</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weight" class="form-label">Weight (kg) *</label>
+                        <input type="number" id="weight" name="weight" class="form-input" required min="50" step="0.1" placeholder="Minimum 50 kg">
+                        <small style="color: var(--dark-gray); display: block; margin-top: 0.25rem;">Minimum weight: 50 kg</small>
+                    </div>
+                </div>
+                
+                <h3 style="margin: 2rem 0 1.5rem; color: var(--primary-red);">
+                    <i class="fas fa-address-card"></i> Contact Information
+                </h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" required placeholder="10-digit phone number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" id="email" name="email" class="form-input" required placeholder="your.email@example.com">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address" class="form-label">Address *</label>
+                    <input type="text" id="address" name="address" class="form-input" required placeholder="Street address">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city" class="form-label">City *</label>
+                        <input type="text" id="city" name="city" class="form-input" required placeholder="Your city">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="state" class="form-label">State *</label>
+                        <input type="text" id="state" name="state" class="form-input" required placeholder="Your state">
+                    </div>
+                </div>
+                
+                <h3 style="margin: 2rem 0 1.5rem; color: var(--primary-red);">
+                    <i class="fas fa-calendar-check"></i> Donation History
+                </h3>
+                
+                <div class="form-group">
+                    <label for="last_donation_date" class="form-label">Last Donation Date (Optional)</label>
+                    <input type="date" id="last_donation_date" name="last_donation_date" class="form-input">
+                    <small style="color: var(--dark-gray); display: block; margin-top: 0.25rem;">Leave blank if you're a first-time donor</small>
+                </div>
+                
+                <div style="background: rgba(220, 20, 60, 0.05); border-left: 4px solid var(--primary-red); padding: 1.5rem; border-radius: var(--radius-md); margin: 2rem 0;">
+                    <h4 style="color: var(--primary-red); margin-bottom: 1rem;">
+                        <i class="fas fa-info-circle"></i> Important Information
+                    </h4>
+                    <ul style="color: var(--dark-gray); line-height: 1.8; margin-left: 1.5rem;">
+                        <li>Ensure you are in good health and well-rested</li>
+                        <li>Maintain a gap of at least 3 months between donations</li>
+                        <li>Eat a healthy meal before donating</li>
+                        <li>Stay hydrated before and after donation</li>
+                        <li>Your information will be kept confidential and secure</li>
+                    </ul>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" required style="width: auto; cursor: pointer;">
+                        <span>I confirm that all information provided is accurate and I meet the eligibility criteria for blood donation *</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-heart"></i> Register as Donor
+                </button>
+            </form>
+        </div>
+        
+        <!-- Eligibility Criteria -->
+        <div class="card" style="margin-top: 2rem; background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+            <h3 style="color: var(--primary-red); margin-bottom: 1.5rem;">
+                <i class="fas fa-check-circle"></i> Eligibility Criteria
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div>
+                    <h4><i class="fas fa-user" style="color: var(--accent-teal);"></i> Age</h4>
+                    <p style="color: var(--dark-gray);">Between 18-65 years old</p>
+                </div>
+                <div>
+                    <h4><i class="fas fa-weight" style="color: var(--accent-teal);"></i> Weight</h4>
+                    <p style="color: var(--dark-gray);">Minimum 50 kg (110 lbs)</p>
+                </div>
+                <div>
+                    <h4><i class="fas fa-heartbeat" style="color: var(--accent-teal);"></i> Health</h4>
+                    <p style="color: var(--dark-gray);">Good general health</p>
+                </div>
+                <div>
+                    <h4><i class="fas fa-clock" style="color: var(--accent-teal);"></i> Frequency</h4>
+                    <p style="color: var(--dark-gray);">3 months gap between donations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
